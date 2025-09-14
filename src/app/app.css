@@ -1,0 +1,35 @@
+.top-nav {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  margin: 0 auto 16px;
+  width: fit-content;
+  background: #ffffffcc;
+  backdrop-filter: blur(6px);
+  border: 1px solid #e5e7eb;
+  border-radius: 999px; /* pill */
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.top-nav a {
+  text-decoration: none;
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.top-nav a:hover {
+  background: #f1f5f9;
+}
+
+.top-nav a.active {
+  background: #3b82f6;
+  color: white;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}

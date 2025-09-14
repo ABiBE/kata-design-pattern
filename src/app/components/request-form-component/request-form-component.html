@@ -1,0 +1,71 @@
+<div class="form-wrapper" data-testid="form-wrapper">
+  <div class="form-card" data-testid="form-card">
+    <h2 class="form-title" data-testid="form-title">Créer une demande</h2>
+    <p class="form-subtitle" data-testid="form-subtitle">
+      Renseignez les informations du formulaire ci-dessous.
+    </p>
+
+    @if (form(); as form) {
+      <form [formGroup]="form" novalidate data-testid="request-form">
+        <div class="form-grid" data-testid="form-grid">
+          <div class="form-group">
+            <label for="title">Titre</label>
+            <input
+              id="title"
+              formControlName="title"
+              placeholder="Titre du formulaire"
+              data-testid="input-title"
+            />
+          </div>
+
+          <div class="form-group form-group--full">
+            <label for="description">Description</label>
+            <textarea
+              id="description"
+              formControlName="description"
+              rows="4"
+              placeholder="Décrivez le formulaire"
+              data-testid="textarea-description"
+            ></textarea>
+          </div>
+
+          @if (form.controls.deliveryId) {
+            <div class="form-group" data-testid="group-deliveryId">
+              <label for="deliveryId">Delivery ID</label>
+              <input
+                id="deliveryId"
+                formControlName="deliveryId"
+                placeholder="Ex: D-789"
+                data-testid="input-deliveryId"
+              />
+            </div>
+          }
+
+          @if (form.controls.wearerId) {
+            <div class="form-group" data-testid="group-wearerId">
+              <label for="wearerId">Wearer ID</label>
+              <input
+                id="wearerId"
+                formControlName="wearerId"
+                placeholder="Ex: W-123"
+                data-testid="input-wearerId"
+              />
+            </div>
+          }
+
+          @if (form.controls.orderId) {
+            <div class="form-group" data-testid="group-orderId">
+              <label for="orderId">Order ID</label>
+              <input
+                id="orderId"
+                formControlName="orderId"
+                placeholder="Ex: O-456"
+                data-testid="input-orderId"
+              />
+            </div>
+          }
+        </div>
+      </form>
+    }
+  </div>
+</div>
